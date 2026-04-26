@@ -22,7 +22,7 @@ def get_db():
     if _db is None:
         # Only initialize if not already done
         if not firebase_admin._apps:
-            cred = credentials.Certificate(os.path.join(BASE_DIR, "firebase_credentials.json"))
+            cred = credentials.Certificate(settings.FIREBASE_CREDENTIALS_PATH)
             firebase_admin.initialize_app(cred)
         _db = firestore.client()
     return _db

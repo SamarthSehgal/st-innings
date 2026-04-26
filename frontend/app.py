@@ -30,158 +30,82 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-    /* ── Global Theme ── */
-    .stApp {
-        background: linear-gradient(135deg, #0f0c29 0%, #1a1a2e 50%, #16213e 100%);
-    }
 
-    /* ── Header Styling ── */
-    .main-header {
-        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        font-size: 2.5rem;
-        font-weight: 800;
-        text-align: center;
-        margin-bottom: 0.2rem;
-        font-family: 'Inter', sans-serif;
-    }
-    .sub-header {
-        text-align: center;
-        color: #a0aec0;
-        font-size: 1.05rem;
-        margin-bottom: 2rem;
-        font-family: 'Inter', sans-serif;
-    }
+/* ===== GLOBAL ===== */
+html, body, [class*="css"]  {
+    color: #E2E8F0 !important;
+    font-family: 'Inter', sans-serif;
+}
 
-    /* ── Card Styling ── */
-    .metric-card {
-        background: rgba(255,255,255,0.05);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(255,255,255,0.1);
-        border-radius: 16px;
-        padding: 1.5rem;
-        margin-bottom: 1rem;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .metric-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
-    }
-    .metric-value {
-        font-size: 2rem;
-        font-weight: 700;
-        color: #667eea;
-    }
-    .metric-label {
-        font-size: 0.85rem;
-        color: #a0aec0;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-    }
+/* ===== BACKGROUND ===== */
+.stApp {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+}
 
-    /* ── Recommendation Card ── */
-    .recommendation-card {
-        background: linear-gradient(135deg, rgba(102,126,234,0.15) 0%, rgba(118,75,162,0.15) 100%);
-        border: 1px solid rgba(102,126,234,0.3);
-        border-radius: 16px;
-        padding: 2rem;
-        margin: 1rem 0;
-    }
-    .recommendation-title {
-        font-size: 1.5rem;
-        font-weight: 700;
-        color: #667eea;
-        margin-bottom: 0.5rem;
-    }
-    .reasoning-text {
-        color: #cbd5e0;
-        font-size: 1rem;
-        line-height: 1.6;
-    }
-    .time-saved {
-        background: rgba(72, 187, 120, 0.2);
-        border: 1px solid rgba(72, 187, 120, 0.4);
-        border-radius: 8px;
-        padding: 0.5rem 1rem;
-        display: inline-block;
-        color: #48bb78;
-        font-weight: 600;
-        margin-top: 0.5rem;
-    }
+/* ===== HEADERS ===== */
+.main-header {
+    color: #F8FAFC !important;
+    font-size: 2.5rem;
+    font-weight: 800;
+    text-align: center;
+}
 
-    /* ── Density Badges ── */
-    .density-low {
-        background: rgba(72, 187, 120, 0.2);
-        color: #48bb78;
-        padding: 0.3rem 0.8rem;
-        border-radius: 20px;
-        font-weight: 600;
-        font-size: 0.85rem;
-    }
-    .density-medium {
-        background: rgba(237, 137, 54, 0.2);
-        color: #ed8936;
-        padding: 0.3rem 0.8rem;
-        border-radius: 20px;
-        font-weight: 600;
-        font-size: 0.85rem;
-    }
-    .density-high {
-        background: rgba(245, 101, 101, 0.2);
-        color: #f56565;
-        padding: 0.3rem 0.8rem;
-        border-radius: 20px;
-        font-weight: 600;
-        font-size: 0.85rem;
-    }
+.sub-header {
+    color: #CBD5F5 !important;
+    text-align: center;
+    font-size: 1.1rem;
+}
 
-    /* ── Phase Badges ── */
-    .phase-badge {
-        padding: 0.3rem 0.8rem;
-        border-radius: 20px;
-        font-weight: 600;
-        font-size: 0.85rem;
-        display: inline-block;
-    }
-    .phase-start { background: rgba(66, 153, 225, 0.2); color: #4299e1; }
-    .phase-mid { background: rgba(72, 187, 120, 0.2); color: #48bb78; }
-    .phase-timeout { background: rgba(245, 101, 101, 0.2); color: #f56565; }
-    .phase-end { background: rgba(237, 137, 54, 0.2); color: #ed8936; }
+/* ===== CARDS ===== */
+.metric-card {
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 1.5rem;
+}
 
-    /* ── Sidebar ── */
-    [data-testid="stSidebar"] {
-        background: rgba(15, 12, 41, 0.95);
-        border-right: 1px solid rgba(255,255,255,0.05);
-    }
+/* ===== TEXT ===== */
+.metric-value {
+    color: #60A5FA;
+    font-size: 2rem;
+}
 
-    /* ── Table Styling ── */
-    .dataframe {
-        border-radius: 12px !important;
-    }
+.metric-label {
+    color: #94A3B8;
+}
 
-    /* ── Button Override ── */
-    .stButton > button {
-        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        border: none;
-        border-radius: 10px;
-        padding: 0.6rem 2rem;
-        font-weight: 600;
-        font-size: 1rem;
-        transition: all 0.3s ease;
-    }
-    .stButton > button:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
-    }
+/* ===== BUTTON ===== */
+.stButton > button {
+    background: linear-gradient(90deg, #3b82f6, #6366f1);
+    color: white;
+    border-radius: 10px;
+    border: none;
+}
 
-    /* ── Divider ── */
-    .section-divider {
-        height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(102,126,234,0.3), transparent);
-        margin: 2rem 0;
-    }
+/* ===== INPUT FIELDS ===== */
+.stTextInput input,
+.stSelectbox div,
+.stSlider {
+    background-color: #1e293b !important;
+    color: white !important;
+}
+
+/* ===== SIDEBAR ===== */
+[data-testid="stSidebar"] {
+    background-color: #020617;
+    color: white;
+}
+
+/* ===== DATAFRAME ===== */
+[data-testid="stDataFrame"] {
+    color: white;
+}
+
+/* ===== FIX ALL TEXT ===== */
+* {
+    color: #E2E8F0 !important;
+}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 """, unsafe_allow_html=True)

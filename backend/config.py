@@ -20,7 +20,7 @@ class Settings:
     # Path to Firebase service account JSON credentials
     FIREBASE_CREDENTIALS_PATH: str = os.getenv(
         "FIREBASE_CREDENTIALS_PATH",
-        os.path.join(os.path.dirname(__file__), "..", "st-innings/backend/st-innings-494411-firebase-adminsdk-fbsvc-09ce6283ac.json"),
+        os.path.join(os.path.dirname(__file__), "..", "backend", "firebase_credentials.json"),
     )
 
     # Gemini model to use for AI recommendations
